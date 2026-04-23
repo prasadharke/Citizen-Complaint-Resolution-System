@@ -75,18 +75,18 @@ create_user() {
 
 # Create ADMIN user with all roles
 ADMIN_ROLES='[
-  {"code": "SUPERUSER", "name": "Super User", "tenantId": "pg"},
-  {"code": "EMPLOYEE", "name": "Employee", "tenantId": "pg"},
-  {"code": "GRO", "name": "Grievance Routing Officer", "tenantId": "pg"},
-  {"code": "DGRO", "name": "Department GRO", "tenantId": "pg"}
+  {"code": "SUPERUSER", "name": "Super User", "tenantId": "dj"},
+  {"code": "EMPLOYEE", "name": "Employee", "tenantId": "dj"},
+  {"code": "GRO", "name": "Grievance Routing Officer", "tenantId": "dj"},
+  {"code": "DGRO", "name": "Department GRO", "tenantId": "dj"}
 ]'
 create_user "ADMIN" "System Administrator" "9999999999" "admin@digit.org" "$ADMIN_ROLES"
 
 # Create GRO user
 GRO_ROLES='[
-  {"code": "EMPLOYEE", "name": "Employee", "tenantId": "pg"},
-  {"code": "GRO", "name": "Grievance Routing Officer", "tenantId": "pg"},
-  {"code": "DGRO", "name": "Department GRO", "tenantId": "pg"}
+  {"code": "EMPLOYEE", "name": "Employee", "tenantId": "dj"},
+  {"code": "GRO", "name": "Grievance Routing Officer", "tenantId": "dj"},
+  {"code": "DGRO", "name": "Department GRO", "tenantId": "dj"}
 ]'
 create_user "GRO" "Grievance Officer" "9888888888" "gro@digit.org" "$GRO_ROLES"
 
@@ -105,9 +105,9 @@ INTERNAL_USER_RESPONSE=$(curl -s -X POST "$EGOV_USER_HOST/user/users/_createnova
       "gender": "MALE",
       "active": true,
       "type": "SYSTEM",
-      "tenantId": "pg",
+      "tenantId": "dj",
       "password": "System@123",
-      "roles": [{"code": "INTERNAL_MICROSERVICE_ROLE", "name": "Internal Microservice Role", "tenantId": "pg"}]
+      "roles": [{"code": "INTERNAL_MICROSERVICE_ROLE", "name": "Internal Microservice Role", "tenantId": "dj"}]
     }
   }')
 

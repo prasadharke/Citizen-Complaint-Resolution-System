@@ -149,7 +149,7 @@ endpoints:
       {
         "RequestInfo": {"apiId": "digit", "ver": "1.0", "ts": 0},
         "MdmsCriteria": {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "moduleDetails": [{"moduleName": "tenant", "masterDetails": [{"name": "tenants"}]}]
         }
       }
@@ -166,7 +166,7 @@ endpoints:
     body: |
       {
         "RequestInfo": {"apiId": "digit", "ver": "1.0"},
-        "idRequests": [{"tenantId": "pg", "idName": "pgr.servicerequestid"}]
+        "idRequests": [{"tenantId": "dj", "idName": "pgr.servicerequestid"}]
       }
     interval: 60s
     conditions:
@@ -182,7 +182,7 @@ endpoints:
     body: |
       {
         "RequestInfo": {"apiId": "digit", "ver": "1.0", "ts": 0},
-        "MsgCriteria": {"tenantId": "pg", "locale": "en_IN", "module": "rainmaker-common"}
+        "MsgCriteria": {"tenantId": "dj", "locale": "en_IN", "module": "rainmaker-common"}
       }
     interval: 60s
     conditions:

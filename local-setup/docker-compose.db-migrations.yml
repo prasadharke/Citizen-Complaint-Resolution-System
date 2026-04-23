@@ -166,7 +166,7 @@ services:
       - egov-network
 
   egov-enc-service:
-    image: egovio/egov-enc-service:v2.9.2-4a60f20
+    image: egovio/egov-enc-service-db:DIGIT-2.9-LTS-237578ce80-21
     container_name: egov-enc-service
     depends_on:
       egov-mdms-service:
@@ -195,8 +195,8 @@ services:
       MASTER_PASSWORD_PROVIDER: software
       EGOV_MDMS_HOST: http://egov-mdms-service:8094
       EGOV_MDMS_SEARCH_ENDPOINT: /mdms-v2/v1/_search
-      EGOV_STATE_LEVEL_TENANT_ID: pg
-      STATE_LEVEL_TENANT_ID: pg
+      EGOV_STATE_LEVEL_TENANT_ID: dj
+      STATE_LEVEL_TENANT_ID: dj
       JAVA_TOOL_OPTIONS: -Xms64m -Xmx192m
     ports:
     - 11234:1234
@@ -216,7 +216,7 @@ services:
 
   # MDMS Backend (actual service)
   mdms-backend:
-    image: egovio/mdms-v2:v2.9.2-4a60f20
+    image: ttpldevops/mdms-v2-db:v2
     container_name: mdms-backend
     depends_on:
       pgbouncer:
@@ -270,7 +270,7 @@ services:
     - 18094:8094
     healthcheck:
       # Simplified: just verify API responds (don't require tenant data)
-      test: ["CMD-SHELL", "curl -sf -X POST 'http://localhost:8094/mdms-v2/v1/_search' -H 'Content-Type: application/json' -d '{\"RequestInfo\":{\"apiId\":\"health\"},\"MdmsCriteria\":{\"tenantId\":\"pg\",\"moduleDetails\":[{\"moduleName\":\"tenant\",\"masterDetails\":[{\"name\":\"tenants\"}]}]}}'"]
+      test: ["CMD-SHELL", "curl -sf -X POST 'http://localhost:8094/mdms-v2/v1/_search' -H 'Content-Type: application/json' -d '{\"RequestInfo\":{\"apiId\":\"health\"},\"MdmsCriteria\":{\"tenantId\":\"dj\",\"moduleDetails\":[{\"moduleName\":\"tenant\",\"masterDetails\":[{\"name\":\"tenants\"}]}]}}'"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -279,7 +279,7 @@ services:
     - egov-network
 
   egov-idgen:
-    image: egovio/egov-idgen:v2.9.2-4a60f20
+    image: egovio/egov-idgen-db:DIGIT-2.9-LTS-07f47790b8-8
     container_name: egov-idgen
     depends_on:
       pgbouncer:
@@ -344,7 +344,7 @@ services:
     restart: "no"
 
   egov-user:
-    image: egovio/egov-user:master-fa75ba8
+    image: egovio/egov-user-db:DIGIT-2.9-LTS-c33cfe45ab-19
     container_name: egov-user
     depends_on:
       pgbouncer:
@@ -385,8 +385,8 @@ services:
       EGOV_ENC_HOST: http://egov-enc-service:1234
       EGOV_IDGEN_HOST: http://egov-idgen:8088
       EGOV_ACCESSCONTROL_HOST: http://egov-accesscontrol:8090
-      EGOV_STATE_LEVEL_TENANT_ID: pg
-      STATE_LEVEL_TENANT_ID: pg
+      EGOV_STATE_LEVEL_TENANT_ID: dj
+      STATE_LEVEL_TENANT_ID: dj
       OTEL_TRACES_EXPORTER: none
       JAVA_TOOL_OPTIONS: -Xms128m -Xmx384m
     ports:
@@ -406,7 +406,7 @@ services:
     - egov-network
 
   egov-workflow-v2:
-    image: egovio/egov-workflow-v2:v2.9.2-4a60f20
+    image: tulika1999/egov-workflow-db:2.9
     container_name: egov-workflow-v2
     depends_on:
       pgbouncer:
@@ -436,8 +436,8 @@ services:
       EGOV_MDMS_HOST: http://egov-mdms-service:8094/
       EGOV_MDMS_SEARCH_ENDPOINT: mdms-v2/v1/_search
       EGOV_USER_HOST: http://egov-user:8107/
-      STATE_LEVEL_TENANT_ID: pg
-      EGOV_STATE_LEVEL_TENANT_ID: pg
+      STATE_LEVEL_TENANT_ID: dj
+      EGOV_STATE_LEVEL_TENANT_ID: dj
       # Disable schema-per-tenant mode - use public schema for all tenants
       IS_ENVIRONMENT_CENTRAL_INSTANCE: 'false'
       OTEL_TRACES_EXPORTER: none
@@ -459,7 +459,7 @@ services:
     - egov-network
 
   egov-localization:
-    image: egovio/egov-localization:v2.9.2-4a60f20
+    image: egovio/egov-localization-db:DIGIT-2.9-LTS-237578ce80-10
     container_name: egov-localization
     depends_on:
       pgbouncer:
@@ -503,7 +503,7 @@ services:
     - egov-network
 
   boundary-service:
-    image: egovio/boundary-service:v2.9.2-4a60f20
+    image: ttpldevops/boundary-service-db:v1
     container_name: boundary-service
     depends_on:
       pgbouncer:
@@ -535,7 +535,7 @@ services:
       EGOV_USER_HOST: http://egov-user:8107
       EGOV_IDGEN_HOST: http://egov-idgen:8088
       EGOV_LOCALIZATION_HOST: http://egov-localization:8096
-      STATE_LEVEL_TENANT_ID: pg
+      STATE_LEVEL_TENANT_ID: dj
       OTEL_TRACES_EXPORTER: none
       OTEL_INSTRUMENTATION_JDBC_ENABLED: 'false'
       MANAGEMENT_HEALTH_DB_ENABLED: 'false'
@@ -618,7 +618,7 @@ services:
       EGOV_HRMS_HOST: http://egov-hrms:8092/
       EGOV_WORKFLOW_HOST: http://egov-workflow-v2:8109/
       EGOV_BOUNDARY_HOST: http://boundary-service:8081/
-      STATE_LEVEL_TENANT_ID: pg
+      STATE_LEVEL_TENANT_ID: dj
       JAVA_OPTS: -Xms128m -Xmx256m
     networks:
       - egov-network
@@ -667,7 +667,7 @@ services:
   # Filestore Service - File upload/download
   # ===========================================================================
   egov-filestore:
-    image: egovio/egov-filestore:v2.9.2-4a60f20
+    image: egovio/egov-filestore-db:DIGIT-2.9-LTS-237578ce80-14
     container_name: egov-filestore
     depends_on:
       pgbouncer:
@@ -738,7 +738,7 @@ services:
         while [ $$i -le 30 ]; do
           RESPONSE=$$(curl -sf http://egov-user:8107/user/v1/_search \
             -H "Content-Type: application/json" \
-            -d '{"RequestInfo":{"apiId":"check"},"tenantId":"pg","roleCodes":["INTERNAL_MICROSERVICE_ROLE"]}')
+            -d '{"RequestInfo":{"apiId":"check"},"tenantId":"dj","roleCodes":["INTERNAL_MICROSERVICE_ROLE"]}')
           if echo "$$RESPONSE" | grep -q '"INTERNAL_MICROSERVICE_ROLE"'; then
             echo "INTERNAL_MICROSERVICE_ROLE user found on attempt $$i! HRMS can start."
             exit 0
@@ -757,7 +757,7 @@ services:
   # HRMS Service - Employee management
   # ===========================================================================
   egov-hrms:
-    image: egovio/egov-hrms:hrms-boundary-0a4e737
+    image: gandhiakshay/egov-hrms-db:latest
     container_name: egov-hrms
     depends_on:
       pgbouncer:
@@ -796,8 +796,8 @@ services:
       EGOV_FILESTORE_HOST: http://egov-filestore:8083
       EGOV_LOCALIZATION_HOST: http://egov-localization:8096
       EGOV_BOUNDARY_HOST: http://boundary-service:8081
-      STATE_LEVEL_TENANT_ID: pg
-      EGOV_STATELEVEL_TENANT: pg
+      STATE_LEVEL_TENANT_ID: dj
+      EGOV_STATELEVEL_TENANT: dj
       HRMS_SYSTEM_USERNAME: INTERNAL_USER
     ports:
       - 18092:8092
@@ -852,7 +852,7 @@ services:
       EGOV_FILESTORE_HOST: http://egov-filestore:8083/
       EGOV_FILESTORE_SERVICE_HOST: http://egov-filestore:8083/
       EGOV_LOCALIZATION_HOST: http://egov-localization:8096/
-      STATE_LEVEL_TENANT_ID: pg
+      STATE_LEVEL_TENANT_ID: dj
       KAFKAJS_NO_PARTITIONER_WARNING: 1
     ports:
       - 18086:8080
@@ -1056,109 +1056,13 @@ services:
   # ===========================================================================
   # PGR Services (Public Grievance Redressal)
   # ===========================================================================
-  pgr-services:
-    image: pgr-services-dev
-    container_name: pgr-services
-    depends_on:
-      pgbouncer:
-        condition: service_healthy
-      redpanda:
-        condition: service_healthy
-      egov-mdms-service:
-        condition: service_healthy
-      egov-idgen:
-        condition: service_healthy
-      egov-user:
-        condition: service_healthy
-      egov-workflow-v2:
-        condition: service_healthy
-      egov-localization:
-        condition: service_healthy
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/egov
-      SPRING_DATASOURCE_USERNAME: egov
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-egov123}
-      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "5"
-      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: "2"
-      SPRING_FLYWAY_URL: jdbc:postgresql://postgres:5432/egov
-      SPRING_FLYWAY_USER: egov
-      SPRING_FLYWAY_PASSWORD: ${POSTGRES_PASSWORD:-egov123}
-      SPRING_FLYWAY_ENABLED: 'true'
-      SPRING_FLYWAY_BASELINE_ON_MIGRATE: 'true'
-      SPRING_FLYWAY_VALIDATE_ON_MIGRATE: 'false'
-      SPRING_FLYWAY_TABLE: pgr_services_schema
-      KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
-      SPRING_KAFKA_CONSUMER_GROUP_ID: egov-pgr-services
-      SERVER_PORT: 8080
-      EGOV_IDGEN_HOST: http://egov-idgen:8088/
-      EGOV_WORKFLOW_HOST: http://egov-workflow-v2:8109/
-      EGOV_MDMS_HOST: http://egov-mdms-service:8094/
-      EGOV_LOCALIZATION_HOST: http://egov-localization:8096/
-      EGOV_USER_HOST: http://egov-user:8107/
-      EGOV_LOCATION_HOST: http://boundary-service:8081/
-      EGOV_HRMS_HOST: http://egov-hrms:8092/
-      EGOV_URL_SHORTNER_HOST: http://egov-url-shortening:8080/
-      EGOV_UI_APP_HOST: http://localhost:18080
-      NOTIFICATION_SMS_ENABLED: 'false'
-      NOTIFICATION_EMAIL_ENABLED: 'false'
-      NEW_COMPLAINT_ENABLED: 'true'
-      REASSIGN_COMPLAINT_ENABLED: 'true'
-      REOPEN_COMPLAINT_ENABLED: 'true'
-      COMMENT_BY_EMPLOYEE_NOTIF_ENABLED: 'false'
-      NOTIFICATION_ALLOWED_ON_STATUS: 'open,assigned,rejected,resolved'
-      EGOV_USR_EVENTS_NOTIFICATION_ENABLED: 'true'
-      EGOV_USR_EVENTS_CREATE_TOPIC: persist-user-events-async
-      PGR_STATELEVEL_TENANTID: pg
-      STATE_LEVEL_TENANT_ID: pg
-      EGOV_STATE_LEVEL_TENANT_ID: pg
-      JAVA_OPTS: '-Xmx192m -Xms192m'
-      OTEL_TRACES_EXPORTER: none
-    ports:
-      - "18083:8080"
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/pgr-services/health >/dev/null 2>&1 || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 120s
-    deploy:
-      resources:
-        limits:
-          memory: 300M
-          cpus: '0.25'
-    networks:
-      - egov-network
-
+ #
   # ===========================================================================
   # DIGIT UI (React Frontend)
   # Image built by Tilt from CCRS repo, or manually with:
   # docker build -t digit-ui-dev -f ../frontend/micro-ui/web/docker/Dockerfile ../frontend/micro-ui
   # ===========================================================================
-  digit-ui:
-    image: digit-ui-dev
-    container_name: digit-ui
-    ports:
-      - "18080:80"
-    volumes:
-      # Custom nginx config with sub_filter to inject globalConfigs.js at runtime
-      - ./nginx/digit-ui.conf:/etc/nginx/conf.d/default.conf:ro
-      # Mount globalConfigs.js for runtime configuration
-      - ./nginx/globalConfigs.js:/var/web/digit-ui/globalConfigs.js:ro
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:80/digit-ui/ >/dev/null 2>&1 || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
-    deploy:
-      resources:
-        limits:
-          memory: 128M
-          cpus: '0.1'
-    networks:
-      - egov-network
-
+  #
   # ===========================================================================
   # Kong API Gateway (DB-less mode)
   # Main entry point: http://localhost:18000/digit-ui/
@@ -1247,7 +1151,7 @@ services:
       DIGIT_DIRECT_MDMS: http://egov-mdms-service:8094
       DIGIT_DIRECT_USER: http://egov-user:8107
       DIGIT_DIRECT_PGR: http://pgr-services:8080
-      DIGIT_TENANT: pg
+      DIGIT_TENANT: dj
       JUPYTER_ENABLE_LAB: "yes"
     command: >
       jupyter lab

@@ -245,15 +245,15 @@ services:
     paths:
     - /egov-bndry-mgmnt
     strip_path: true
-- name: digit-ui
-  url: http://digit-ui:80
+- name: digit-studio
+  url: http://digit-studio:80
   tags:
   - frontend
   - ui
   routes:
-  - name: digit-ui-route
+  - name: digit-studio-route
     paths:
-    - /digit-ui
+    - /digit-studio
     strip_path: false
 - name: jupyter-service
   url: http://digit-jupyter:8888

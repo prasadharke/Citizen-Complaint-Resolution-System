@@ -102,16 +102,16 @@ END $$;
 
 -- Insert default roles
 INSERT INTO eg_role (id, name, code, description, tenantid, createddate, lastmodifieddate)
-SELECT nextval('seq_eg_role'), 'Super User', 'SUPERUSER', 'Super User', 'pg', NOW(), NOW()
-WHERE NOT EXISTS (SELECT 1 FROM eg_role WHERE code = 'SUPERUSER' AND tenantid = 'pg');
+SELECT nextval('seq_eg_role'), 'Super User', 'SUPERUSER', 'Super User', 'dj', NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM eg_role WHERE code = 'SUPERUSER' AND tenantid = 'dj');
 
 INSERT INTO eg_role (id, name, code, description, tenantid, createddate, lastmodifieddate)
-SELECT nextval('seq_eg_role'), 'Employee', 'EMPLOYEE', 'Employee', 'pg', NOW(), NOW()
-WHERE NOT EXISTS (SELECT 1 FROM eg_role WHERE code = 'EMPLOYEE' AND tenantid = 'pg');
+SELECT nextval('seq_eg_role'), 'Employee', 'EMPLOYEE', 'Employee', 'dj', NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM eg_role WHERE code = 'EMPLOYEE' AND tenantid = 'dj');
 
 INSERT INTO eg_role (id, name, code, description, tenantid, createddate, lastmodifieddate)
-SELECT nextval('seq_eg_role'), 'Citizen', 'CITIZEN', 'Citizen', 'pg', NOW(), NOW()
-WHERE NOT EXISTS (SELECT 1 FROM eg_role WHERE code = 'CITIZEN' AND tenantid = 'pg');
+SELECT nextval('seq_eg_role'), 'Citizen', 'CITIZEN', 'Citizen', 'dj', NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM eg_role WHERE code = 'CITIZEN' AND tenantid = 'dj');
 
 INSERT INTO eg_role (id, name, code, description, tenantid, createddate, lastmodifieddate)
 SELECT nextval('seq_eg_role'), 'PGR Admin', 'PGR-ADMIN', 'PGR Admin', 'pg.citya', NOW(), NOW()
@@ -123,26 +123,26 @@ WHERE NOT EXISTS (SELECT 1 FROM eg_role WHERE code = 'GRO' AND tenantid = 'pg.ci
 
 -- Create a default admin user
 INSERT INTO eg_user (id, username, password, name, mobilenumber, type, tenantid, active, uuid, createddate, lastmodifieddate)
-SELECT nextval('seq_eg_user'), 'ADMIN', '$2a$10$uheIOutTnD33x7CDqac1De2Ls9Qb9xLwNRvp0i5.LNLmPvlWducWm', 'Admin User', '9999999999', 'EMPLOYEE', 'pg', true, gen_random_uuid()::text, NOW(), NOW()
-WHERE NOT EXISTS (SELECT 1 FROM eg_user WHERE username = 'ADMIN' AND tenantid = 'pg' AND type = 'EMPLOYEE');
+SELECT nextval('seq_eg_user'), 'ADMIN', '$2a$10$uheIOutTnD33x7CDqac1De2Ls9Qb9xLwNRvp0i5.LNLmPvlWducWm', 'Admin User', '9999999999', 'EMPLOYEE', 'dj', true, gen_random_uuid()::text, NOW(), NOW()
+WHERE NOT EXISTS (SELECT 1 FROM eg_user WHERE username = 'ADMIN' AND tenantid = 'dj' AND type = 'EMPLOYEE');
 
 -- Assign roles to admin user
 INSERT INTO eg_userrole_v1 (user_id, role_code, role_tenantid, user_tenantid, lastmodifieddate)
-SELECT u.id, 'SUPERUSER', 'pg', 'pg', NOW()
-FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'pg'
+SELECT u.id, 'SUPERUSER', 'dj', 'dj', NOW()
+FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'dj'
 AND NOT EXISTS (SELECT 1 FROM eg_userrole_v1 WHERE user_id = u.id AND role_code = 'SUPERUSER');
 
 INSERT INTO eg_userrole_v1 (user_id, role_code, role_tenantid, user_tenantid, lastmodifieddate)
-SELECT u.id, 'EMPLOYEE', 'pg', 'pg', NOW()
-FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'pg'
+SELECT u.id, 'EMPLOYEE', 'dj', 'dj', NOW()
+FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'dj'
 AND NOT EXISTS (SELECT 1 FROM eg_userrole_v1 WHERE user_id = u.id AND role_code = 'EMPLOYEE');
 
 INSERT INTO eg_userrole_v1 (user_id, role_code, role_tenantid, user_tenantid, lastmodifieddate)
-SELECT u.id, 'PGR-ADMIN', 'pg.citya', 'pg', NOW()
-FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'pg'
+SELECT u.id, 'PGR-ADMIN', 'pg.citya', 'dj', NOW()
+FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'dj'
 AND NOT EXISTS (SELECT 1 FROM eg_userrole_v1 WHERE user_id = u.id AND role_code = 'PGR-ADMIN');
 
 INSERT INTO eg_userrole_v1 (user_id, role_code, role_tenantid, user_tenantid, lastmodifieddate)
-SELECT u.id, 'GRO', 'pg.citya', 'pg', NOW()
-FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'pg'
+SELECT u.id, 'GRO', 'pg.citya', 'dj', NOW()
+FROM eg_user u WHERE u.username = 'ADMIN' AND u.tenantid = 'dj'
 AND NOT EXISTS (SELECT 1 FROM eg_userrole_v1 WHERE user_id = u.id AND role_code = 'GRO');

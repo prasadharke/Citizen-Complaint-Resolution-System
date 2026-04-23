@@ -1,16 +1,16 @@
 var globalConfigs = (function () {
-  var stateTenantId = "pg";
-  var contextPath = "digit-ui";
+  var stateTenantId = "dj";
+  var contextPath = "digit-studio";
   var gmaps_api_key = "";
   var finEnv = "dev";
   var centralInstanceEnabled = false;
-  var footerBWLogoURL = "https://s3.ap-south-1.amazonaws.com/egov-uat-assets/digit-footer-bw.png";
-  var footerLogoURL = "https://s3.ap-south-1.amazonaws.com/egov-uat-assets/digit-footer.png";
+  var footerBWLogoURL = "https://s3.af-south-1.amazonaws.com/egov-bucket/digit-footer-bw.png";
+  var footerLogoURL = "https://s3.af-south-1.amazonaws.com/egov-bucket/digit-footer.png";
   var digitHomeURL = "https://www.digit.org/";
-  var assetS3Bucket = "pg-egov-assets";
+  var assetS3Bucket = "egov-dev-assets";
   var configModuleName = "commonMDMSConfig";
-  var localeRegion = "IN";
-  var localeDefault = "en";
+  var localeRegion = "FR_IN";
+  var localeDefault = "fr";
   var mdmsContext = "mdms-v2";
   var hrmsContext = "egov-hrms";
   var invalidEmployeeRoles = ["SYSTEM"];
@@ -43,7 +43,7 @@ var globalConfigs = (function () {
       window.localStorage.setItem("locale", localeDefault);
       window.localStorage.setItem("i18nextLng", localeDefault);
     }
-  } catch (e) {}
+  } catch (e) { }
 
   var getConfig = function (key) {
     if (key === "STATE_LEVEL_TENANT_ID") {

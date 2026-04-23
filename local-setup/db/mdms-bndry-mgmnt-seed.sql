@@ -1,6 +1,6 @@
 -- Seed CRS-ADMIN-CONSOLE.adminSchema for boundary management template generation
 INSERT INTO eg_mdms_schema_definition (id, tenantid, code, description, definition, isactive, createdby, lastmodifiedby, createdtime, lastmodifiedtime)
-SELECT 'crs-admin-schema', 'pg', 'CRS-ADMIN-CONSOLE.adminSchema', 'CRS Admin Console Schema for boundary management',
+SELECT 'crs-admin-schema', 'dj', 'CRS-ADMIN-CONSOLE.adminSchema', 'CRS Admin Console Schema for boundary management',
 '{
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
@@ -26,13 +26,13 @@ EXTRACT(EPOCH FROM NOW())::bigint * 1000,
 EXTRACT(EPOCH FROM NOW())::bigint * 1000
 WHERE NOT EXISTS (
   SELECT 1 FROM eg_mdms_schema_definition
-  WHERE tenantid='pg' AND code='CRS-ADMIN-CONSOLE.adminSchema'
+  WHERE tenantid='dj' AND code='CRS-ADMIN-CONSOLE.adminSchema'
 );
 
 -- Seed CRS_BOUNDARY_DATA configuration for boundary template columns
 INSERT INTO eg_mdms_data (id, tenantid, uniqueidentifier, schemacode, data, isactive, createdby, lastmodifiedby, createdtime, lastmodifiedtime)
 VALUES
-  ('crs-boundary-data', 'pg', 'CRS_BOUNDARY_DATA', 'CRS-ADMIN-CONSOLE.adminSchema',
+  ('crs-boundary-data', 'dj', 'CRS_BOUNDARY_DATA', 'CRS-ADMIN-CONSOLE.adminSchema',
    '{
      "title": "CRS_BOUNDARY_DATA",
      "campaignType": "all",

@@ -34,15 +34,15 @@ INSERT INTO id_generator (idname, tenantid, format, sequencenumber)
 VALUES
   ('egf.bill.default.number.format.name', 'default', 'MH-BILL-NUM-[SEQ_EGF_BILL_DFT_NUM]', 1),
   ('swm.transaction.num', 'default', 'SWM-TRN-[SEQ_SWM_TRN_NUM]', 1),
-  ('pgr.complaint.id', 'pg', 'PGR-[cy:yyyy-MM-dd]-[SEQ_EG_PGR_COMPLAINT]', 1),
+  ('pgr.complaint.id', 'dj', 'PGR-[cy:yyyy-MM-dd]-[SEQ_EG_PGR_COMPLAINT]', 1),
   ('pgr.complaint.id', 'pg.citya', 'PGR-[cy:yyyy-MM-dd]-[SEQ_EG_PGR_COMPLAINT]', 1),
-  ('ws.connection.id', 'pg', 'WS/[CITY.CODE]/[fy:yyyy-yy]/[SEQ_EG_WS_CONNECTION]', 1),
-  ('sw.connection.id', 'pg', 'SW/[CITY.CODE]/[fy:yyyy-yy]/[SEQ_EG_SW_CONNECTION]', 1),
-  ('pt.propertyid', 'pg', 'PB-PT-[cy:yyyy-MM-dd]-[SEQ_EG_PT_PTID]', 1),
-  ('pt.assessmentnumber', 'pg', 'AS/[CITY.CODE]/[fy:yyyy-yy]/[SEQ_EG_PT_ASSESSMENT]', 1),
-  ('tl.aplnumber', 'pg', 'PB-TL-[cy:yyyy-MM-dd]-[SEQ_EG_TL_APL]', 1),
-  ('firenoc.id', 'pg', 'PB-FN-[cy:yyyy-MM-dd]-[SEQ_EG_FN_FIRENOC]', 1),
-  ('bpa.id', 'pg', 'PB-BP-[cy:yyyy-MM-dd]-[SEQ_EG_BPA_APPLICATION]', 1)
+  ('ws.connection.id', 'dj', 'WS/[CITY.CODE]/[fy:yyyy-yy]/[SEQ_EG_WS_CONNECTION]', 1),
+  ('sw.connection.id', 'dj', 'SW/[CITY.CODE]/[fy:yyyy-yy]/[SEQ_EG_SW_CONNECTION]', 1),
+  ('pt.propertyid', 'dj', 'PB-PT-[cy:yyyy-MM-dd]-[SEQ_EG_PT_PTID]', 1),
+  ('pt.assessmentnumber', 'dj', 'AS/[CITY.CODE]/[fy:yyyy-yy]/[SEQ_EG_PT_ASSESSMENT]', 1),
+  ('tl.aplnumber', 'dj', 'PB-TL-[cy:yyyy-MM-dd]-[SEQ_EG_TL_APL]', 1),
+  ('firenoc.id', 'dj', 'PB-FN-[cy:yyyy-MM-dd]-[SEQ_EG_FN_FIRENOC]', 1),
+  ('bpa.id', 'dj', 'PB-BP-[cy:yyyy-MM-dd]-[SEQ_EG_BPA_APPLICATION]', 1)
 ON CONFLICT (idname, tenantid) DO NOTHING;
 
 COMMIT;

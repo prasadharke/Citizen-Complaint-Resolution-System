@@ -21,22 +21,22 @@
           "id": 1,
           "name": "Super User",
           "code": "SUPERUSER",
-          "tenantId": "pg"
+          "tenantId": "dj"
         }
       ],
-      "tenantId": "pg",
+      "tenantId": "dj",
       "uuid": "system-uuid"
     }
   },
   "BusinessServices": [
     {
-      "tenantId": "pg",
+      "tenantId": "dj",
       "businessService": "PGR",
       "business": "pgr-services",
       "businessServiceSla": 432000000,
       "states": [
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": null,
           "state": null,
           "applicationStatus": null,
@@ -46,7 +46,7 @@
           "isStateUpdatable": true,
           "actions": [
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": null,
               "action": "APPLY",
               "nextState": "PENDINGFORASSIGNMENT",
@@ -60,7 +60,7 @@
           ]
         },
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": null,
           "state": "PENDINGFORASSIGNMENT",
           "applicationStatus": "PENDINGFORASSIGNMENT",
@@ -70,7 +70,7 @@
           "isStateUpdatable": false,
           "actions": [
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "PENDINGFORASSIGNMENT",
               "action": "ASSIGN",
               "nextState": "PENDINGATLME",
@@ -82,7 +82,7 @@
               "active": true
             },
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "PENDINGFORASSIGNMENT",
               "action": "REJECT",
               "nextState": "REJECTED",
@@ -96,7 +96,7 @@
           ]
         },
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": 300000,
           "state": "PENDINGFORREASSIGNMENT",
           "applicationStatus": "PENDINGFORREASSIGNMENT",
@@ -106,7 +106,7 @@
           "isStateUpdatable": false,
           "actions": [
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "PENDINGFORREASSIGNMENT",
               "action": "REJECT",
               "nextState": "REJECTED",
@@ -117,7 +117,7 @@
               "active": true
             },
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "PENDINGFORREASSIGNMENT",
               "action": "ASSIGN",
               "nextState": "PENDINGATLME",
@@ -130,7 +130,7 @@
           ]
         },
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": 300000,
           "state": "PENDINGATLME",
           "applicationStatus": "PENDINGATLME",
@@ -140,7 +140,7 @@
           "isStateUpdatable": false,
           "actions": [
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "PENDINGATLME",
               "action": "REASSIGN",
               "nextState": "PENDINGFORREASSIGNMENT",
@@ -151,7 +151,7 @@
               "active": true
             },
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "PENDINGATLME",
               "action": "RESOLVE",
               "nextState": "RESOLVED",
@@ -164,7 +164,7 @@
           ]
         },
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": 300000,
           "state": "REJECTED",
           "applicationStatus": "REJECTED",
@@ -174,7 +174,7 @@
           "isStateUpdatable": false,
           "actions": [
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "REJECTED",
               "action": "REOPEN",
               "nextState": "PENDINGFORASSIGNMENT",
@@ -186,7 +186,7 @@
               "active": true
             },
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "REJECTED",
               "action": "RATE",
               "nextState": "CLOSEDAFTERREJECTION",
@@ -198,7 +198,7 @@
           ]
         },
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": 300000,
           "state": "RESOLVED",
           "applicationStatus": "RESOLVED",
@@ -208,7 +208,7 @@
           "isStateUpdatable": false,
           "actions": [
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "RESOLVED",
               "action": "RATE",
               "nextState": "CLOSEDAFTERRESOLUTION",
@@ -218,7 +218,7 @@
               "active": true
             },
             {
-              "tenantId": "pg",
+              "tenantId": "dj",
               "currentState": "RESOLVED",
               "action": "REOPEN",
               "nextState": "PENDINGFORASSIGNMENT",
@@ -232,7 +232,7 @@
           ]
         },
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": null,
           "state": "CLOSEDAFTERREJECTION",
           "applicationStatus": "CLOSEDAFTERREJECTION",
@@ -243,7 +243,7 @@
           "actions": null
         },
         {
-          "tenantId": "pg",
+          "tenantId": "dj",
           "sla": null,
           "state": "CLOSEDAFTERRESOLUTION",
           "applicationStatus": "CLOSEDAFTERRESOLUTION",
